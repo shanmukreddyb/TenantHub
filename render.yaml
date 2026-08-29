@@ -1,0 +1,25 @@
+services:
+  # ─────────────────────────────────────────────────────────────
+  # Spring Boot Backend Web Service on Render
+  # ─────────────────────────────────────────────────────────────
+  - type: web
+    name: tenanthub-backend
+    runtime: docker
+    dockerContext: backend
+    dockerfilePath: backend/Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: MONGODB_URI
+        sync: false # Set securely in Render dashboard
+      - key: JWT_SECRET
+        sync: false # Set securely in Render dashboard
+      - key: SUPER_ADMIN_EMAIL
+        value: superadmin@tenantsaas.com
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false # Set securely in Render dashboard
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false # Set to your deployed Vercel frontend URL, e.g. https://tenanthub.vercel.app

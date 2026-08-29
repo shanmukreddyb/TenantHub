@@ -1,0 +1,10 @@
+target/
+.env
+.env.local
+*.log
+.git
+.gitignore
+.vscode/
+.idea/
+*.iml
+test-suite.ps1

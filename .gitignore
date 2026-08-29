@@ -1,0 +1,37 @@
+# ──────────────────────────────────────────────
+# TenantHub — Root .gitignore
+# ──────────────────────────────────────────────
+
+# ── Environment / Secrets ──
+.env
+.env.*
+!.env.example
+*.env
+
+# ── Backend (Spring Boot / Maven) ──
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/*.log
+backend/logs/
+!backend/.mvn/wrapper/maven-wrapper.properties
+
+# ── Frontend (React / Vite / Node) ──
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/*.local
+
+# ── IDE / OS ──
+.idea/
+.vscode/
+*.iml
+*.class
+*.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ── Logs ──
+*.log
+logs/

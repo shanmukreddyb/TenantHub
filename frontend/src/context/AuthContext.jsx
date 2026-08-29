@@ -40,7 +40,11 @@ export function AuthProvider({ children }) {
       setUserState(usr);
       return { success: true, user: usr };
     } catch (err) {
-      const msg = err.response?.data?.message || 'Invalid email or password';
+      const msg =
+        err.response?.data?.message ||
+        (err.message === 'Network Error'
+          ? 'Unable to reach backend server. Please check the API configuration.'
+          : 'Invalid email or password');
       return { success: false, message: msg };
     } finally {
       setLoading(false);
@@ -58,7 +62,11 @@ export function AuthProvider({ children }) {
       setUserState(usr);
       return { success: true, user: usr };
     } catch (err) {
-      const msg = err.response?.data?.message || 'Registration failed';
+      const msg =
+        err.response?.data?.message ||
+        (err.message === 'Network Error'
+          ? 'Unable to reach backend server. Please check the API configuration.'
+          : 'Registration failed');
       return { success: false, message: msg };
     } finally {
       setLoading(false);
